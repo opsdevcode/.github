@@ -1,0 +1,77 @@
+{
+  "changed": [
+    [
+      ".github",
+      22463119
+    ],
+    [
+      "convergence",
+      21983727
+    ],
+    [
+      "dispatch",
+      22460213
+    ],
+    [
+      "mint-registry",
+      24885105
+    ],
+    [
+      "opdevcode-website",
+      22468326
+    ],
+    [
+      "overpass",
+      22460208
+    ],
+    [
+      "relay",
+      19681255
+    ],
+    [
+      "repave",
+      19653825
+    ],
+    [
+      "repave-aws-infra",
+      22460215
+    ],
+    [
+      "repave-cli",
+      21836668
+    ],
+    [
+      "repave-corpus",
+      21836669
+    ],
+    [
+      "repave-operator",
+      21836653
+    ],
+    [
+      "specmint",
+      24154641
+    ],
+    [
+      "specmint-language",
+      24154639
+    ],
+    [
+      "specmint-platform",
+      24154640
+    ],
+    [
+      "toll",
+      22460211
+    ]
+  ],
+  "errors": [
+    [
+      "cloudopt",
+      15804552,
+      "put",
+      "gh: Repository was archived so is read-only. (HTTP 403)\n"
+    ]
+  ],
+  "backup_dir": "/tmp/opsdevcode-governance-backup"
+}
