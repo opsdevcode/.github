@@ -84,18 +84,41 @@ This file describes the **target** and the **enforced solo** path. Live
 rulesets on first-class repos were aligned 2026-09-07
 ([`docs/governance-mutations.md`](docs/governance-mutations.md)).
 
+## Founder governance profile (active operating model)
+
+Adopted **2026-12-07** as the permanent OpsDevCode operating model while the
+organization has a single human maintainer (founder). Not a temporary recovery
+exception.
+
+| Control | Founder profile |
+| --- | --- |
+| Changes to `main` | Pull request required |
+| Human approving reviews | **0** (no impossible second reviewer) |
+| `require_extra_approval_for_unattributed_changes` | **false** |
+| `required_review_thread_resolution` | **false** when solo (avoid deadlocks without reviewers) |
+| CODEOWNERS approval | **not required** (CODEOWNERS may document ownership) |
+| Required CI / security checks | **unchanged** — still mandatory |
+| Admin / bypass | **no** standing admin bypass on rulesets |
+| Production deploy | **separate** founder authorization (not implied by merge) |
+| Credential rotation / SM writes | **separate** founder authorization |
+
+Automation and assisted engineering may implement routine work within this
+policy; **automation is not independent human approval**.
+
+Full narrative and rollback: [`docs/governance/README.md`](docs/governance/README.md).
+Team / Enterprise transition profiles are documented there (inactive).
+
 ## Review / approval policy
 
-| Profile | Target |
+| Profile | Target when multi-maintainer (inactive) |
 | --- | --- |
 | infra | 1 approval |
-| product | target 1 approval |
-| web | 1 approval and/or CODEOWNERS when maintainers exist |
+| product | 1 approval |
+| web | 1 approval and/or CODEOWNERS when staffed |
 | docs / org-meta | PR required; 0 approvals acceptable |
 
-Current **enforced** approval count on first-class repos is **0** so solo
-operation does not require admin bypass. Target remains 1 when a second
-qualified maintainer exists. Recorded as `solo_zero_approvals`.
+**Enforced today:** approvals **0** on first-class repos (`solo_zero_approvals` /
+Founder profile). Re-raise counts only when the Team profile is activated.
 
 ## Bypass policy
 

@@ -54,7 +54,7 @@ REPOS: dict[str, dict[str, Any]] = {
         "note": "Target 1 approval when a second maintainer exists; 0 keeps solo path live.",
     },
     "opsdevcode/repave-aws-infra": {
-        "checks": ["check", "semantic-pull-request", "commitlint"],
+        "checks": ["check", "semantic-pull-request", "commitlint", "promotion-gate"],
         "approvals": 0,
         "codeowners": False,
         "actions_bypass": False,
@@ -216,7 +216,9 @@ def ruleset_payload(cfg: dict[str, Any], *, name: str = "opsdevcode-main") -> di
                     "dismiss_stale_reviews_on_push": True,
                     "require_code_owner_review": cfg["codeowners"],
                     "require_last_push_approval": False,
-                    "required_review_thread_resolution": True,
+                    # Founder profile (solo maintainer): avoid review deadlocks.
+                    "required_review_thread_resolution": False,
+                    "require_extra_approval_for_unattributed_changes": False,
                     "allowed_merge_methods": ["squash"],
                 },
             },
