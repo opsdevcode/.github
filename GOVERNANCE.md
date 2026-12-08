@@ -74,7 +74,19 @@ Repositories that already had classic branch protection kept it. A ruleset
 with zero bypass actors was added beside that protection. Talentlayer's
 classic rule still requires one approval.
 
-Org-level rulesets were not read. The token lacks `admin:org`.
+Org-level rulesets were read on 2026-12-08. The organization plan is
+enterprise. The ruleset list is empty. Two-factor enforcement is off. No
+organization ruleset was created. Repository containment rulesets stay until
+an organization ruleset is applied and inheritance is verified.
+
+## Eight pre-existing rulesets, read 2026-12-08
+
+| Repository | Structural result |
+| --- | --- |
+| mint-registry | Active default-branch ruleset, zero bypass, pull request, force-push denied, deletion denied, plus required checks validate, semantic-pull-request, commitlint, and release-check. Tag ruleset blocks tag deletion and update. |
+| specmint-language, specmint, specmint-platform | Same structural rules, zero bypass, required checks semantic-pull-request and commitlint. |
+| repave-operator, repave-corpus, repave-cli | Pull request and force-push denied, required checks present, deletion rule absent, repository admin bypass always. Checks were not removed. |
+| cloudopt | Archived. Pull request with one approval, deletion denied, force-push denied. Organization admin and one user bypass always. Left unchanged because it is archived. |
 
 Domain-specific CI stays in the product repo (Repave chart smoke, operator
 tests, Backstage audit, language CodeQL, integration suites). Governance
