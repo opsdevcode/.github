@@ -1,0 +1,271 @@
+{
+  "captured_at_utc": "2026-12-09T19:10:21Z",
+  "method": "gh api GET only",
+  "repos": {
+    "repave": {
+      "ruleset_id": 19653825,
+      "ruleset_api": "GET /repos/opsdevcode/repave/rulesets/19653825",
+      "ruleset_url": "https://github.com/opsdevcode/repave/rules/19653825",
+      "enforcement": "active",
+      "updated_at": "2026-12-07T10:10:21.976-06:00",
+      "bypass_actors": [
+        {
+          "actor_id": 5,
+          "actor_type": "RepositoryRole",
+          "bypass_mode": "always"
+        }
+      ],
+      "rule_types": [
+        "pull_request",
+        "required_status_checks",
+        "non_fast_forward"
+      ],
+      "deletion_rule_present": false,
+      "required_status_checks": [
+        "engine-unit",
+        "engine-portal",
+        "engine-slow",
+        "specmint-cross-process",
+        "Python quality and security",
+        "commitlint",
+        "semantic-pull-request",
+        "operator-test",
+        "operator-e2e",
+        "chart-validate",
+        "chart-smoke",
+        "chart-smoke-decomposed",
+        "chart-smoke-multi-replica",
+        "chart-smoke-backstage",
+        "CodeQL (python)",
+        "CodeQL (javascript-typescript)",
+        "CodeQL (go)",
+        "dependency review",
+        "backstage-audit",
+        "a11y"
+      ],
+      "pull_request_params": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": false,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "dismissal_restriction": {
+          "enabled": false,
+          "allowed_actors": []
+        },
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": true,
+        "allowed_merge_methods": [
+          "merge",
+          "squash",
+          "rebase"
+        ]
+      },
+      "merge_settings": {
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "delete_branch_on_merge": true,
+        "allow_auto_merge": true
+      },
+      "release_workflows": [
+        {
+          "name": "Release contract",
+          "path": ".github/workflows/release-check.yml",
+          "id": 379165912
+        },
+        {
+          "name": "Release",
+          "path": ".github/workflows/release.yml",
+          "id": 318522137
+        }
+      ]
+    },
+    "repave-operator": {
+      "ruleset_id": 21836653,
+      "ruleset_api": "GET /repos/opsdevcode/repave-operator/rulesets/21836653",
+      "ruleset_url": "https://github.com/opsdevcode/repave-operator/rules/21836653",
+      "enforcement": "active",
+      "updated_at": "2026-12-07T09:53:59.328-06:00",
+      "bypass_actors": [
+        {
+          "actor_id": 5,
+          "actor_type": "RepositoryRole",
+          "bypass_mode": "always"
+        }
+      ],
+      "rule_types": [
+        "pull_request",
+        "required_status_checks",
+        "non_fast_forward"
+      ],
+      "deletion_rule_present": false,
+      "required_status_checks": [
+        "operator-test",
+        "commitlint",
+        "semantic-pull-request"
+      ],
+      "pull_request_params": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": false,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "dismissal_restriction": {
+          "enabled": false,
+          "allowed_actors": []
+        },
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": false,
+        "allowed_merge_methods": [
+          "merge",
+          "squash",
+          "rebase"
+        ]
+      },
+      "merge_settings": {
+        "allow_squash_merge": true,
+        "allow_merge_commit": true,
+        "allow_rebase_merge": true,
+        "delete_branch_on_merge": true,
+        "allow_auto_merge": false
+      },
+      "release_workflows": [
+        {
+          "name": "Release contract",
+          "path": ".github/workflows/release-check.yml",
+          "id": 379165928
+        },
+        {
+          "name": "Release",
+          "path": ".github/workflows/release.yml",
+          "id": 345669932
+        }
+      ]
+    },
+    "repave-cli": {
+      "ruleset_id": 21836668,
+      "ruleset_api": "GET /repos/opsdevcode/repave-cli/rulesets/21836668",
+      "ruleset_url": "https://github.com/opsdevcode/repave-cli/rules/21836668",
+      "enforcement": "active",
+      "updated_at": "2026-12-07T09:53:55.718-06:00",
+      "bypass_actors": [
+        {
+          "actor_id": 5,
+          "actor_type": "RepositoryRole",
+          "bypass_mode": "always"
+        }
+      ],
+      "rule_types": [
+        "pull_request",
+        "required_status_checks",
+        "non_fast_forward"
+      ],
+      "deletion_rule_present": false,
+      "required_status_checks": [
+        "cli-test",
+        "commitlint",
+        "semantic-pull-request"
+      ],
+      "pull_request_params": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": false,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "dismissal_restriction": {
+          "enabled": false,
+          "allowed_actors": []
+        },
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": false,
+        "allowed_merge_methods": [
+          "merge",
+          "squash",
+          "rebase"
+        ]
+      },
+      "merge_settings": {
+        "allow_squash_merge": true,
+        "allow_merge_commit": true,
+        "allow_rebase_merge": true,
+        "delete_branch_on_merge": true,
+        "allow_auto_merge": false
+      },
+      "release_workflows": [
+        {
+          "name": "Release contract",
+          "path": ".github/workflows/release-check.yml",
+          "id": 379165959
+        },
+        {
+          "name": "Release",
+          "path": ".github/workflows/release.yml",
+          "id": 345670059
+        }
+      ]
+    },
+    "repave-corpus": {
+      "ruleset_id": 21836669,
+      "ruleset_api": "GET /repos/opsdevcode/repave-corpus/rulesets/21836669",
+      "ruleset_url": "https://github.com/opsdevcode/repave-corpus/rules/21836669",
+      "enforcement": "active",
+      "updated_at": "2026-12-07T09:53:57.583-06:00",
+      "bypass_actors": [
+        {
+          "actor_id": 5,
+          "actor_type": "RepositoryRole",
+          "bypass_mode": "always"
+        }
+      ],
+      "rule_types": [
+        "pull_request",
+        "required_status_checks",
+        "non_fast_forward"
+      ],
+      "deletion_rule_present": false,
+      "required_status_checks": [
+        "corpus-layout",
+        "commitlint",
+        "semantic-pull-request"
+      ],
+      "pull_request_params": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": false,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "dismissal_restriction": {
+          "enabled": false,
+          "allowed_actors": []
+        },
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": false,
+        "allowed_merge_methods": [
+          "merge",
+          "squash",
+          "rebase"
+        ]
+      },
+      "merge_settings": {
+        "allow_squash_merge": true,
+        "allow_merge_commit": true,
+        "allow_rebase_merge": true,
+        "delete_branch_on_merge": true,
+        "allow_auto_merge": false
+      },
+      "release_workflows": [
+        {
+          "name": "Release contract",
+          "path": ".github/workflows/release-check.yml",
+          "id": 379165967
+        },
+        {
+          "name": "Release",
+          "path": ".github/workflows/release.yml",
+          "id": 345669782
+        }
+      ]
+    }
+  }
+}

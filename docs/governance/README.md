@@ -81,3 +81,11 @@ Activate for contractual separation-of-duties.
 | Founder | Team | Second human maintainer + staffed CODEOWNERS |
 | Team | Enterprise | Contractual SoD or external audit requirement |
 | Any | Prior | Restore ruleset JSON from backup; founder sign-off |
+
+## Repave family remediation (Track 04)
+
+Inventory and phased plan for `repave`, `repave-operator`, `repave-cli`, and
+`repave-corpus` rulesets and release workflows (read-only `gh api` evidence):
+
+- [`repave-family-remediation-plan.md`](./repave-family-remediation-plan.md)
+- [`repave-family-ruleset-evidence.json`](./repave-family-ruleset-evidence.json)
