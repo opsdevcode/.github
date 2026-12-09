@@ -37,8 +37,9 @@ Document schedule demonstration runs here after the workflow is on `main`:
 
 | schedule_id | workflow run_id | recorded_at (UTC) |
 | --- | --- | --- |
-| `track07-daily-utc` | _(pending first scheduled run)_ | |
-| `track07-midweek-utc` | _(pending first scheduled run)_ | |
+| `track07-daily-utc` | _(pending first cron at 06:23 UTC)_ | |
+| `track07-midweek-utc` | _(pending first cron Mon/Thu 18:47 UTC)_ | |
+| `manual-or-other` (dispatch smoke) | `48383141462` | 2026-12-09 (failed: invalid upload-artifact pin; fixed in follow-up) |
 
 Manual smoke after merge:
 
