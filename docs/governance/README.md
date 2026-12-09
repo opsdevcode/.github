@@ -54,6 +54,18 @@ Activate only when a second human maintainer joins.
 - Optional `require_extra_approval_for_unattributed_changes`
 - Role separation: deploy approvers distinct from day-to-day merge approvers
 
+## Organization ruleset desired state
+
+Machine-readable target for universal structural inheritance:
+[`org-ruleset-desired-state.v1.json`](org-ruleset-desired-state.v1.json).
+
+Covers pull request required, no force-push, no default-branch deletion, no
+blanket admin bypass, archived-repo handling, and compatibility with
+repository rulesets and release automation. **Verification only** in git;
+live org ruleset apply requires a separate privileged path (see
+`live_apply_policy` in that file). Repo-level
+`scripts/apply-github-governance.py --apply` does not create org rulesets.
+
 ## Enterprise profile (documented, inactive)
 
 Activate for contractual separation-of-duties.

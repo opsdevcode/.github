@@ -1,0 +1,180 @@
+{
+  "schema": "opsdevcode.org-ruleset-desired-state/v1",
+  "version": 1,
+  "recorded_at": "2026-12-09",
+  "founder_decisions": [
+    "D-2026-12-08-universal-baseline",
+    "founder-governance-profile-2026-12-07"
+  ],
+  "summary": "Universal structural organization ruleset desired state. Classification adds repo-level controls; this artifact does not copy product required checks org-wide.",
+  "live_apply_policy": {
+    "this_repository_may_apply": false,
+    "authorized_apply_paths": [
+      {
+        "id": "repo_first_class",
+        "script": "scripts/apply-github-governance.py",
+        "scope": "Mapped first-class repositories in REPOS only. Does not create or update organization rulesets.",
+        "requires_argv": ["--apply"],
+        "founder_console_only": true
+      },
+      {
+        "id": "org_ruleset",
+        "script": null,
+        "scope": "Organization rulesets under /orgs/opsdevcode/rulesets",
+        "status": "not_implemented_in_repo",
+        "note": "Requires a separate privileged workflow or founder-operated apply after backup. This PR records desired state and verification only."
+      }
+    ]
+  },
+  "observed_baseline_2026_12_08": {
+    "org_plan": "enterprise",
+    "org_ruleset_count": 0,
+    "org_two_factor_required": false,
+    "interim_repo_containment_ruleset_name": "opsdevcode-default-branch",
+    "interim_note": "Per-repo containment rulesets remain until an organization ruleset is applied and inheritance is verified."
+  },
+  "desired_organization_rulesets": [
+    {
+      "id": "opsdevcode-structural-default-branch",
+      "name": "OpsDevCode structural default branch",
+      "target": "branch",
+      "enforcement": "active",
+      "scope": {
+        "repositories": "all_in_organization",
+        "ref_name": {
+          "include": ["~DEFAULT_BRANCH"],
+          "exclude": []
+        }
+      },
+      "bypass_actors": [],
+      "rules": [
+        {
+          "type": "pull_request",
+          "intent": "All default-branch changes land via pull request.",
+          "parameters": {
+            "required_approving_review_count": 0,
+            "dismiss_stale_reviews_on_push": true,
+            "require_code_owner_review": false,
+            "require_last_push_approval": false,
+            "required_review_thread_resolution": false,
+            "require_extra_approval_for_unattributed_changes": false,
+            "allowed_merge_methods": ["squash"]
+          },
+          "founder_profile_note": "Zero approvals while solo maintainer; raise when Team profile activates."
+        },
+        {
+          "type": "non_fast_forward",
+          "intent": "Deny force-push and other non-fast-forward updates on the default branch."
+        },
+        {
+          "type": "deletion",
+          "intent": "Deny default-branch deletion."
+        }
+      ],
+      "explicitly_excluded_at_org_level": [
+        {
+          "type": "required_status_checks",
+          "reason": "Check names are repository-specific. Profiles and apply-github-governance.py own required checks on first-class repos."
+        },
+        {
+          "type": "bypass_actors",
+          "actor_pattern": "RepositoryRole admin always",
+          "reason": "No standing blanket admin bypass. Emergency bypass must be narrow, documented, and removed after use."
+        },
+        {
+          "type": "bypass_actors",
+          "actor_pattern": "Integration github-actions",
+          "reason": "GitHub Actions cannot be registered as a ruleset Integration bypass in this org (API 422). Release and infra pin automation must use PRs or an org-installed GitHub App."
+        }
+      ]
+    }
+  ],
+  "archived_repositories": {
+    "policy": "Assess by lifecycle. Do not block org-wide rollout on archived read-only repositories.",
+    "apply_behavior": "Skip mutation on archived repos; record API 403 as expected for in-place ruleset PUT.",
+    "examples": [
+      {
+        "repository": "opsdevcode/cloudopt",
+        "note": "Archived. Existing ruleset left unchanged during founder alignment 2026-12-07."
+      }
+    ],
+    "verification": "Confirm archived=true via repos/{owner}/{repo}; ruleset reads may succeed while writes fail."
+  },
+  "compatibility_assessment": {
+    "repository_rulesets": {
+      "layering": "Organization ruleset supplies universal structural rules. Repository rulesets add required status checks, tag protection, and profile-specific parameters.",
+      "stricter_wins": "When org and repo rulesets overlap, GitHub evaluates both; meet the stricter effective requirement in audits.",
+      "interim_containment": {
+        "ruleset_name": "opsdevcode-default-branch",
+        "disposition": "Remove per-repo containment rulesets after org ruleset is live and verification passes for representative repos (product, infra, generated, archived read-only)."
+      },
+      "known_repo_drift": [
+        {
+          "repositories": [
+            "opsdevcode/repave-operator",
+            "opsdevcode/repave-corpus",
+            "opsdevcode/repave-cli"
+          ],
+          "gap": "Repository admin bypass always; deletion rule absent on some reads.",
+          "remediation_owner": "Repo-level alignment or org inheritance verification slice."
+        }
+      ],
+      "first_class_apply_script": {
+        "path": "scripts/apply-github-governance.py",
+        "interaction": "Continues to manage merge ergonomics, repo rulesets, and required checks for mapped first-class repos. Org ruleset does not replace per-repo check lists."
+      }
+    },
+    "classic_branch_protection": {
+      "policy": "Prefer a single ruleset path. Classic protection may coexist temporarily; audits treat ruleset_or_branch_protection as satisfied when either is present.",
+      "example": "talentlayer retains classic one-approval rule beside containment ruleset until migrated."
+    },
+    "release_automation": {
+      "constraints": [
+        "python-semantic-release and product Release workflows merge to main through pull requests.",
+        "No GitHub Actions ruleset bypass; repave Release and infra DEPLOY_BUMP_TOKEN documented under actions_ruleset_bypass_unsupported.",
+        "Org structural rules do not add required checks that would block release trains without a repo-level check definition.",
+        "Tag creation and immutable release identity remain governed by opsdevcode.release/v0 and repo workflows, not this org ruleset."
+      ],
+      "mint_registry_note": "mint-registry tag ruleset (tag delete/update denied) stays repository-scoped."
+    }
+  },
+  "verification_procedure": {
+    "read_only": true,
+    "steps": [
+      {
+        "id": "list_org_rulesets",
+        "command": "gh api orgs/opsdevcode/rulesets",
+        "expect": "After authorized apply: at least one active branch ruleset matching desired_organization_rulesets[0].name or id."
+      },
+      {
+        "id": "org_ruleset_detail",
+        "command": "gh api orgs/opsdevcode/rulesets/{ruleset_id}",
+        "expect": "bypass_actors empty; rules include pull_request, non_fast_forward, deletion; no required_status_checks at org level."
+      },
+      {
+        "id": "sample_repo_effective",
+        "command": "gh api repos/opsdevcode/repave/rulesets",
+        "expect": "Inherited org rules visible alongside repo rulesets; required checks still listed on repo ruleset only."
+      },
+      {
+        "id": "archived_read_only",
+        "command": "gh api repos/opsdevcode/cloudopt --jq .archived",
+        "expect": "true; no apply step required for structural convergence on archived repos."
+      },
+      {
+        "id": "offline_record_match",
+        "command": "./scripts/audit-github-governance.sh --offline",
+        "expect": "Exit 0; structural gaps reported as NOT_YET_ENFORCED or DRIFT per profiles/repos.json adoption state."
+      }
+    ],
+    "backup_before_apply": "Export org ruleset JSON via GET /orgs/opsdevcode/rulesets/{id} to a founder-controlled backup directory (same discipline as repo ruleset rollback in docs/governance/README.md).",
+    "rollback": "PUT /orgs/opsdevcode/rulesets/{id} with saved JSON or delete org ruleset and restore interim per-repo containment per founder sign-off."
+  },
+  "references": [
+    "GOVERNANCE.md#universal-structural-baseline-2026-12-08",
+    "docs/governance/README.md",
+    "docs/governance-mutations.md",
+    "docs/engineering-foundations.md",
+    "profiles/repos.json"
+  ]
+}

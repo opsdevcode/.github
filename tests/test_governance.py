@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 import unittest
@@ -218,6 +219,26 @@ class ScriptSafetyTests(unittest.TestCase):
                 self.assertNotIn(needle, text, msg=f"{path} contains {needle}")
 
 
+class OrgRulesetDesiredStateTests(unittest.TestCase):
+    def test_org_ruleset_desired_state_v1(self) -> None:
+        path = ROOT / "docs" / "governance" / "org-ruleset-desired-state.v1.json"
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(doc["schema"], "opsdevcode.org-ruleset-desired-state/v1")
+        self.assertFalse(doc["live_apply_policy"]["this_repository_may_apply"])
+        org_rs = doc["desired_organization_rulesets"][0]
+        rule_types = {r["type"] for r in org_rs["rules"]}
+        self.assertEqual(
+            rule_types,
+            {"pull_request", "non_fast_forward", "deletion"},
+        )
+        self.assertEqual(org_rs["bypass_actors"], [])
+        excluded_types = {e["type"] for e in org_rs["explicitly_excluded_at_org_level"]}
+        self.assertIn("required_status_checks", excluded_types)
+        steps = doc["verification_procedure"]["steps"]
+        self.assertTrue(steps)
+        self.assertTrue(doc["verification_procedure"]["read_only"])
+
+
 class FoundationFilesTests(unittest.TestCase):
     def test_required_company_files_exist(self) -> None:
         for rel in (
@@ -226,6 +247,7 @@ class FoundationFilesTests(unittest.TestCase):
             "CODEOWNERS",
             "docs/engineering-foundations.md",
             "docs/github-releases.md",
+            "docs/governance/org-ruleset-desired-state.v1.json",
             "opsdevcode-release.json",
             "profiles/releases.json",
         ):
