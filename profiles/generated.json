@@ -9,6 +9,7 @@
   "force_push_allowed": false,
   "branch_deletion_allowed": false,
   "required_checks": "none",
+  "required_check_baseline_contexts": [],
   "secret_scanning": true,
   "push_protection": true,
   "dependabot_alerts": true,

@@ -239,6 +239,23 @@ class OrgRulesetDesiredStateTests(unittest.TestCase):
         self.assertTrue(doc["verification_procedure"]["read_only"])
 
 
+class RequiredCheckInventoryTests(unittest.TestCase):
+    def test_inventory_aligns_with_evidence_and_mapping(self) -> None:
+        profiles = audit.load_profiles()
+        mapping = audit.load_repos()
+        inventory = audit.load_required_check_inventory()
+        evidence = audit.load_required_check_evidence()
+        errors = audit.validate_required_check_inventory(
+            profiles, mapping, inventory, evidence
+        )
+        self.assertEqual(errors, [])
+
+    def test_profile_baselines_present(self) -> None:
+        for key in ("product", "infra", "org-meta", "web", "docs", "generated"):
+            profile = audit.load_profiles()[key]
+            self.assertIn("required_check_baseline_contexts", profile)
+
+
 class FoundationFilesTests(unittest.TestCase):
     def test_required_company_files_exist(self) -> None:
         for rel in (
@@ -248,6 +265,8 @@ class FoundationFilesTests(unittest.TestCase):
             "docs/engineering-foundations.md",
             "docs/github-releases.md",
             "docs/governance/org-ruleset-desired-state.v1.json",
+            "docs/governance/ci-required-check-evidence.json",
+            "profiles/required-check-contexts.v1.json",
             "opsdevcode-release.json",
             "profiles/releases.json",
         ):
