@@ -45,6 +45,49 @@ Generated repos are **not** audited by default. Optional:
 
 Do not classify side OSS (`kubesnooze`, `cursor-rules`, …) as generated.
 
+## Universal structural baseline (2026-12-08)
+
+Founder decision `D-2026-12-08-universal-baseline`: every repository in the
+authenticated organization is subject to the common structural baseline.
+Classification adds controls. It does not exempt a repository. This includes
+generated, bootstrap, community, research, experimental, and side repositories.
+Archived repositories are assessed by lifecycle. `cloudopt` is archived and
+already has an active ruleset.
+
+The structural baseline is pull request required on the default branch,
+force-push denied, deletion denied, and no ruleset bypass actor. Product
+required-check names are not copied onto unrelated repositories. The historical
+sentences that say not to copy first-class rulesets onto generated repositories
+still apply to product-specific checks and profiles. They do not exempt a
+repository from the structural baseline.
+
+Live containment rulesets named `opsdevcode-default-branch` were created
+through the GitHub API because `apply-github-governance.py` only mutates the
+nine mapped first-class repositories and refuses to create a missing ruleset
+except for the website. Those API creates are temporary. The replacement is a
+Repave observe/plan capability fed by a Mint requirements artifact and
+Overpass observations. This repository remains the human-readable record until
+that path is verified. No required status checks were added by the containment
+rulesets.
+
+Repositories that already had classic branch protection kept it. A ruleset
+with zero bypass actors was added beside that protection. Talentlayer's
+classic rule still requires one approval.
+
+Org-level rulesets were read on 2026-12-08. The organization plan is
+enterprise. The ruleset list is empty. Two-factor enforcement is off. No
+organization ruleset was created. Repository containment rulesets stay until
+an organization ruleset is applied and inheritance is verified.
+
+## Eight pre-existing rulesets, read 2026-12-08
+
+| Repository | Structural result |
+| --- | --- |
+| mint-registry | Active default-branch ruleset, zero bypass, pull request, force-push denied, deletion denied, plus required checks validate, semantic-pull-request, commitlint, and release-check. Tag ruleset blocks tag deletion and update. |
+| specmint-language, specmint, specmint-platform | Same structural rules, zero bypass, required checks semantic-pull-request and commitlint. |
+| repave-operator, repave-corpus, repave-cli | Pull request and force-push denied, required checks present, deletion rule absent, repository admin bypass always. Checks were not removed. |
+| cloudopt | Archived. Pull request with one approval, deletion denied, force-push denied. Organization admin and one user bypass always. Left unchanged because it is archived. |
+
 Domain-specific CI stays in the product repo (Repave chart smoke, operator
 tests, Backstage audit, language CodeQL, integration suites). Governance
 standardizes the baseline only.
