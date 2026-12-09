@@ -39,7 +39,7 @@ Document schedule demonstration runs here after the workflow is on `main`:
 | --- | --- | --- |
 | `track07-daily-utc` | _(pending first cron at 06:23 UTC)_ | |
 | `track07-midweek-utc` | _(pending first cron Mon/Thu 18:47 UTC)_ | |
-| `manual-or-other` (dispatch smoke) | `48383141462` | 2026-12-09 (failed: invalid upload-artifact pin; fixed in follow-up) |
+| `manual-or-other` (dispatch smoke) | `48383356394` | 2026-12-09 (failed: private repave checkout; fixed in follow-up) |
 
 Manual smoke after merge:
 
