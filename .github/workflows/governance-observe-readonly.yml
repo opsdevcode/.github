@@ -44,6 +44,19 @@ jobs:
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7
 
+      - name: Detect live observe credentials
+        id: creds
+        env:
+          GOVERNANCE_AUDIT_TOKEN: ${{ secrets.GOVERNANCE_AUDIT_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -n "${GOVERNANCE_AUDIT_TOKEN}" ]; then
+            echo "live=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "live=0" >> "$GITHUB_OUTPUT"
+            echo "GOVERNANCE_AUDIT_TOKEN is not set; Mint compile runs, Repave live observe skipped."
+          fi
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7
         with:
           repository: opsdevcode/specmint-language
@@ -51,6 +64,7 @@ jobs:
           path: specmint-language
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7
+        if: steps.creds.outputs.live == '1'
         with:
           repository: opsdevcode/repave
           ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.repave_ref || 'main' }}
@@ -64,6 +78,7 @@ jobs:
           python-version: "3.12"
 
       - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7
+        if: steps.creds.outputs.live == '1'
         with:
           enable-cache: true
 
@@ -84,6 +99,7 @@ jobs:
             | tee "${EVIDENCE_DIR}/mint-check.txt"
 
       - name: Install Repave engine (org_governance)
+        if: steps.creds.outputs.live == '1'
         working-directory: repave/engine
         run: uv sync --extra dev --frozen
 
@@ -91,10 +107,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GOVERNANCE_AUDIT_TOKEN }}
           PYTHONPATH: ${{ github.workspace }}/repave/engine/src:${{ github.workspace }}
+          LIVE_OBSERVE: ${{ steps.creds.outputs.live }}
         run: |
           set -euo pipefail
           mkdir -p "${EVIDENCE_DIR}"
-          if [ -z "${GH_TOKEN}" ]; then
+          if [ "${LIVE_OBSERVE}" != "1" ]; then
             echo "GOVERNANCE_AUDIT_TOKEN unset; offline evaluation only."
             python3 scripts/evaluate_org_governance.py \
               --offline \
