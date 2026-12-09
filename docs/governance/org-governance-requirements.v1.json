@@ -1,0 +1,23 @@
+{
+  "schema": "opsdevcode.governance.requirements/v1",
+  "organization": "opsdevcode",
+  "selectors": [
+    {
+      "repositories": "org:*"
+    }
+  ],
+  "baseline": {
+    "pull_request": true,
+    "non_fast_forward": true,
+    "deletion": true,
+    "required_approving_review_count": 0,
+    "bypass_actors": []
+  },
+  "extensions": [],
+  "exceptions": [],
+  "recorded_from": [
+    "GOVERNANCE.md#universal-structural-baseline-2026-12-08",
+    "docs/governance/org-ruleset-desired-state.v1.json"
+  ],
+  "note": "Read-only observe and plan inputs for Track 07. Zero approvals while founder governance profile is active."
+}

@@ -1,0 +1,165 @@
+name: governance-observe-readonly
+
+# Track 07 — continuous read-only platform governance observe.
+# Mint compile (specmint-language) + Repave org_governance evaluate + profile audit.
+# No mutations. Evidence retained as a workflow artifact.
+
+on:
+  workflow_dispatch:
+    inputs:
+      specmint_ref:
+        description: Git ref for opsdevcode/specmint-language (mint compile)
+        required: false
+        default: main
+      repave_ref:
+        description: Git ref for opsdevcode/repave (org_governance module)
+        required: false
+        default: main
+  schedule:
+    # Two distinct schedule triggers (document run IDs in docs/governance/continuous-observe-readonly.md).
+    - cron: "23 6 * * *"
+    - cron: "47 18 * * 1,4"
+
+permissions:
+  contents: read
+
+env:
+  SPECMINT_PROJECT: examples/projects/repository-governance
+  EVIDENCE_DIR: governance-observe-evidence
+
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Record schedule trigger
+        run: |
+          set -euo pipefail
+          cron="${GITHUB_EVENT_SCHEDULE:-}"
+          printf 'GOVERNANCE_OBSERVE_SCHEDULE=%s\n' "$cron" >> "$GITHUB_ENV"
+          case "$cron" in
+            "23 6 * * *") echo "schedule_id=track07-daily-utc" >> "$GITHUB_ENV" ;;
+            "47 18 * * 1,4") echo "schedule_id=track07-midweek-utc" >> "$GITHUB_ENV" ;;
+            *) echo "schedule_id=manual-or-other" >> "$GITHUB_ENV" ;;
+          esac
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7
+        with:
+          repository: opsdevcode/specmint-language
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.specmint_ref || 'main' }}
+          path: specmint-language
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7
+        with:
+          repository: opsdevcode/repave
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.repave_ref || 'main' }}
+          path: repave
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7
+        with:
+          enable-cache: true
+
+      - name: Install Mint compiler
+        run: |
+          set -euo pipefail
+          python -m venv .mint-venv
+          .mint-venv/bin/pip install --no-cache-dir -e specmint-language
+
+      - name: mint compile (repository-governance fixture)
+        run: |
+          set -euo pipefail
+          mkdir -p "${EVIDENCE_DIR}"
+          .mint-venv/bin/mint compile \
+            --project "specmint-language/${SPECMINT_PROJECT}" \
+            --locked > "${EVIDENCE_DIR}/mint-ir.json"
+          .mint-venv/bin/mint check --project "specmint-language/${SPECMINT_PROJECT}" \
+            | tee "${EVIDENCE_DIR}/mint-check.txt"
+
+      - name: Install Repave engine (org_governance)
+        working-directory: repave/engine
+        run: uv sync --extra dev --frozen
+
+      - name: Evaluate org governance (read-only)
+        env:
+          GH_TOKEN: ${{ secrets.GOVERNANCE_AUDIT_TOKEN }}
+          PYTHONPATH: ${{ github.workspace }}/repave/engine/src:${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          mkdir -p "${EVIDENCE_DIR}"
+          if [ -z "${GH_TOKEN}" ]; then
+            echo "GOVERNANCE_AUDIT_TOKEN unset; offline evaluation only."
+            python3 scripts/evaluate_org_governance.py \
+              --offline \
+              --evidence-dir "${EVIDENCE_DIR}"
+            exit 0
+          fi
+          eval_script="scripts/evaluate_org_governance.py"
+          if [ -f "repave/scripts/evaluate_org_governance.py" ]; then
+            eval_script="repave/scripts/evaluate_org_governance.py"
+          fi
+          python3 "${eval_script}" --evidence-dir "${EVIDENCE_DIR}"
+
+      - name: Attach workflow metadata
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from datetime import UTC, datetime
+          from pathlib import Path
+
+          evidence = Path(os.environ["EVIDENCE_DIR"])
+          manifest_path = evidence / "manifest.json"
+          payload = {}
+          if manifest_path.is_file():
+              payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+          payload.update(
+              {
+                  "schedule_id": os.environ.get("schedule_id", ""),
+                  "workflow": "governance-observe-readonly",
+                  "run_id": os.environ.get("GITHUB_RUN_ID", ""),
+                  "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT", ""),
+                  "workflow_url": (
+                      f"{os.environ.get('GITHUB_SERVER_URL', '')}/"
+                      f"{os.environ.get('GITHUB_REPOSITORY', '')}/actions/runs/"
+                      f"{os.environ.get('GITHUB_RUN_ID', '')}"
+                  ),
+                  "recorded_at": datetime.now(UTC).isoformat(),
+              }
+          )
+          manifest_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+          (evidence / "schedule-triggers.json").write_text(
+              json.dumps(
+                  {
+                      "track07-daily-utc": {
+                          "cron": "23 6 * * *",
+                          "note": "Daily UTC observe",
+                      },
+                      "track07-midweek-utc": {
+                          "cron": "47 18 * * 1,4",
+                          "note": "Monday and Thursday UTC observe",
+                      },
+                      "this_run": {
+                          "schedule_id": os.environ.get("schedule_id", ""),
+                          "schedule_cron": os.environ.get("GOVERNANCE_OBSERVE_SCHEDULE", ""),
+                          "run_id": os.environ.get("GITHUB_RUN_ID", ""),
+                      },
+                  },
+                  indent=2,
+              )
+              + "\n",
+              encoding="utf-8",
+          )
+          PY
+
+      - uses: actions/upload-artifact@bbbca08d1c35f3d11c1e7fdb9fed531fa0c0b8e8 # actions/upload-artifact@v7
+        with:
+          name: governance-observe-${{ github.run_id }}
+          path: ${{ env.EVIDENCE_DIR }}/
+          retention-days: 90
+          if-no-files-found: error
