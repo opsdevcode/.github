@@ -1,0 +1,30 @@
+{
+  "schema": "opsdevcode.governance.observe-evidence-summary/v1",
+  "track": "10",
+  "mode": "live",
+  "evaluated_at": "2026-12-09T19:34:50.268704+00:00",
+  "organization": "opsdevcode",
+  "repository_count": 12,
+  "action_compliance": {
+    "compliant": 11,
+    "noncompliant": 1,
+    "unknown": 0,
+    "unsupported": 0,
+    "exempt": 0
+  },
+  "noncompliant_repositories": [
+    {
+      "repository": "opsdevcode/repave",
+      "op": "add_control",
+      "reason": "missing_structural_rules:deletion;blanket_admin_bypass"
+    }
+  ],
+  "audit_errors": [],
+  "artifacts": [
+    "manifest.json",
+    "observation.json",
+    "plan.json",
+    "requirements.json",
+    "github-governance-audit.json"
+  ]
+}
