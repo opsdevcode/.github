@@ -1,0 +1,636 @@
+{
+  "schema": "opsdevcode.governance.required-check-evidence/v1",
+  "captured_at_utc": "2026-12-09T19:34:41Z",
+  "method": "gh api GET only",
+  "repos": {
+    ".github": {
+      "repo": "opsdevcode/.github",
+      "ruleset_id": 22463119,
+      "ruleset_url": "https://github.com/opsdevcode/.github/rules/22463119",
+      "rule_types": [
+        "pull_request",
+        "required_status_checks",
+        "non_fast_forward",
+        "deletion"
+      ],
+      "pull_request_params": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": true,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "dismissal_restriction": {
+          "enabled": false,
+          "allowed_actors": []
+        },
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": false,
+        "allowed_merge_methods": [
+          "squash"
+        ]
+      },
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "validate"
+          },
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "commitlint"
+          }
+        ]
+      },
+      "required_status_checks": [
+        "validate",
+        "semantic-pull-request",
+        "commitlint"
+      ]
+    },
+    "repave": {
+      "repo": "opsdevcode/repave",
+      "ruleset_id": 19653825,
+      "ruleset_url": "https://github.com/opsdevcode/repave/rules/19653825",
+      "rule_types": [
+        "pull_request",
+        "required_status_checks",
+        "non_fast_forward"
+      ],
+      "pull_request_params": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": false,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "dismissal_restriction": {
+          "enabled": false,
+          "allowed_actors": []
+        },
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": true,
+        "allowed_merge_methods": [
+          "merge",
+          "squash",
+          "rebase"
+        ]
+      },
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "engine-unit"
+          },
+          {
+            "context": "engine-portal"
+          },
+          {
+            "context": "engine-slow"
+          },
+          {
+            "context": "specmint-cross-process"
+          },
+          {
+            "context": "Python quality and security"
+          },
+          {
+            "context": "commitlint"
+          },
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "operator-test"
+          },
+          {
+            "context": "operator-e2e"
+          },
+          {
+            "context": "chart-validate"
+          },
+          {
+            "context": "chart-smoke"
+          },
+          {
+            "context": "chart-smoke-decomposed"
+          },
+          {
+            "context": "chart-smoke-multi-replica"
+          },
+          {
+            "context": "chart-smoke-backstage"
+          },
+          {
+            "context": "CodeQL (python)"
+          },
+          {
+            "context": "CodeQL (javascript-typescript)"
+          },
+          {
+            "context": "CodeQL (go)"
+          },
+          {
+            "context": "dependency review"
+          },
+          {
+            "context": "backstage-audit"
+          },
+          {
+            "context": "a11y"
+          }
+        ]
+      },
+      "required_status_checks": [
+        "engine-unit",
+        "engine-portal",
+        "engine-slow",
+        "specmint-cross-process",
+        "Python quality and security",
+        "commitlint",
+        "semantic-pull-request",
+        "operator-test",
+        "operator-e2e",
+        "chart-validate",
+        "chart-smoke",
+        "chart-smoke-decomposed",
+        "chart-smoke-multi-replica",
+        "chart-smoke-backstage",
+        "CodeQL (python)",
+        "CodeQL (javascript-typescript)",
+        "CodeQL (go)",
+        "dependency review",
+        "backstage-audit",
+        "a11y"
+      ]
+    },
+    "overpass": {
+      "repo": "opsdevcode/overpass",
+      "ruleset_id": 22460208,
+      "ruleset_url": "https://github.com/opsdevcode/overpass/rules/22460208",
+      "rule_types": [
+        "pull_request",
+        "required_status_checks",
+        "non_fast_forward",
+        "deletion"
+      ],
+      "pull_request_params": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": true,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "dismissal_restriction": {
+          "enabled": false,
+          "allowed_actors": []
+        },
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": false,
+        "allowed_merge_methods": [
+          "squash"
+        ]
+      },
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "test"
+          },
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "commitlint"
+          }
+        ]
+      },
+      "required_status_checks": [
+        "test",
+        "semantic-pull-request",
+        "commitlint"
+      ]
+    },
+    "toll": {
+      "repo": "opsdevcode/toll",
+      "ruleset_id": 22460211,
+      "ruleset_url": "https://github.com/opsdevcode/toll/rules/22460211",
+      "rule_types": [
+        "pull_request",
+        "required_status_checks",
+        "non_fast_forward",
+        "deletion"
+      ],
+      "pull_request_params": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": true,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "dismissal_restriction": {
+          "enabled": false,
+          "allowed_actors": []
+        },
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": false,
+        "allowed_merge_methods": [
+          "squash"
+        ]
+      },
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "test"
+          },
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "commitlint"
+          }
+        ]
+      },
+      "required_status_checks": [
+        "test",
+        "semantic-pull-request",
+        "commitlint"
+      ]
+    },
+    "dispatch": {
+      "repo": "opsdevcode/dispatch",
+      "ruleset_id": 22460213,
+      "ruleset_url": "https://github.com/opsdevcode/dispatch/rules/22460213",
+      "rule_types": [
+        "pull_request",
+        "required_status_checks",
+        "non_fast_forward",
+        "deletion"
+      ],
+      "pull_request_params": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": true,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "dismissal_restriction": {
+          "enabled": false,
+          "allowed_actors": []
+        },
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": false,
+        "allowed_merge_methods": [
+          "squash"
+        ]
+      },
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "test"
+          },
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "commitlint"
+          }
+        ]
+      },
+      "required_status_checks": [
+        "test",
+        "semantic-pull-request",
+        "commitlint"
+      ]
+    },
+    "relay": {
+      "repo": "opsdevcode/relay",
+      "ruleset_id": 19681255,
+      "ruleset_url": "https://github.com/opsdevcode/relay/rules/19681255",
+      "rule_types": [
+        "pull_request",
+        "required_status_checks",
+        "non_fast_forward",
+        "deletion"
+      ],
+      "pull_request_params": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": true,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "dismissal_restriction": {
+          "enabled": false,
+          "allowed_actors": []
+        },
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": false,
+        "allowed_merge_methods": [
+          "squash"
+        ]
+      },
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "test"
+          },
+          {
+            "context": "Code quality (Ruff + mypy)"
+          },
+          {
+            "context": "Security (Bandit + pip-audit)"
+          },
+          {
+            "context": "commitlint"
+          },
+          {
+            "context": "semantic-pull-request"
+          }
+        ]
+      },
+      "required_status_checks": [
+        "test",
+        "Code quality (Ruff + mypy)",
+        "Security (Bandit + pip-audit)",
+        "commitlint",
+        "semantic-pull-request"
+      ]
+    },
+    "repave-aws-infra": {
+      "repo": "opsdevcode/repave-aws-infra",
+      "ruleset_id": 22460215,
+      "ruleset_url": "https://github.com/opsdevcode/repave-aws-infra/rules/22460215",
+      "rule_types": [
+        "pull_request",
+        "non_fast_forward",
+        "deletion",
+        "required_status_checks"
+      ],
+      "pull_request_params": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": true,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "dismissal_restriction": {
+          "enabled": false,
+          "allowed_actors": []
+        },
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": false,
+        "allowed_merge_methods": [
+          "squash"
+        ]
+      },
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "check"
+          },
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "commitlint"
+          },
+          {
+            "context": "promotion-gate"
+          }
+        ]
+      },
+      "required_status_checks": [
+        "check",
+        "semantic-pull-request",
+        "commitlint",
+        "promotion-gate"
+      ]
+    },
+    "opdevcode-website": {
+      "repo": "opsdevcode/opdevcode-website",
+      "ruleset_id": 22468326,
+      "ruleset_url": "https://github.com/opsdevcode/opdevcode-website/rules/22468326",
+      "rule_types": [
+        "pull_request",
+        "required_status_checks",
+        "non_fast_forward",
+        "deletion"
+      ],
+      "pull_request_params": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": true,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "dismissal_restriction": {
+          "enabled": false,
+          "allowed_actors": []
+        },
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": false,
+        "allowed_merge_methods": [
+          "squash"
+        ]
+      },
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "version"
+          },
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "commitlint"
+          }
+        ]
+      },
+      "required_status_checks": [
+        "version",
+        "semantic-pull-request",
+        "commitlint"
+      ]
+    },
+    "convergence": {
+      "repo": "opsdevcode/convergence",
+      "ruleset_id": 21983727,
+      "ruleset_url": "https://github.com/opsdevcode/convergence/rules/21983727",
+      "rule_types": [
+        "pull_request",
+        "required_status_checks",
+        "non_fast_forward",
+        "deletion"
+      ],
+      "pull_request_params": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": true,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "dismissal_restriction": {
+          "enabled": false,
+          "allowed_actors": []
+        },
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": false,
+        "allowed_merge_methods": [
+          "squash"
+        ]
+      },
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "commitlint"
+          },
+          {
+            "context": "semantic-pull-request"
+          }
+        ]
+      },
+      "required_status_checks": [
+        "commitlint",
+        "semantic-pull-request"
+      ]
+    },
+    "specmint-language": {
+      "repo": "opsdevcode/specmint-language",
+      "ruleset_id": 24154639,
+      "ruleset_url": "https://github.com/opsdevcode/specmint-language/rules/24154639",
+      "rule_types": [
+        "pull_request",
+        "required_status_checks",
+        "non_fast_forward",
+        "deletion"
+      ],
+      "pull_request_params": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": true,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "dismissal_restriction": {
+          "enabled": false,
+          "allowed_actors": []
+        },
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": false,
+        "allowed_merge_methods": [
+          "squash"
+        ]
+      },
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "commitlint"
+          }
+        ]
+      },
+      "required_status_checks": [
+        "semantic-pull-request",
+        "commitlint"
+      ]
+    },
+    "specmint-platform": {
+      "repo": "opsdevcode/specmint-platform",
+      "ruleset_id": 24154640,
+      "ruleset_url": "https://github.com/opsdevcode/specmint-platform/rules/24154640",
+      "rule_types": [
+        "pull_request",
+        "required_status_checks",
+        "non_fast_forward",
+        "deletion"
+      ],
+      "pull_request_params": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": true,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "dismissal_restriction": {
+          "enabled": false,
+          "allowed_actors": []
+        },
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": false,
+        "allowed_merge_methods": [
+          "squash"
+        ]
+      },
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "commitlint"
+          }
+        ]
+      },
+      "required_status_checks": [
+        "semantic-pull-request",
+        "commitlint"
+      ]
+    },
+    "specmint": {
+      "repo": "opsdevcode/specmint",
+      "ruleset_id": 24154641,
+      "ruleset_url": "https://github.com/opsdevcode/specmint/rules/24154641",
+      "rule_types": [
+        "pull_request",
+        "required_status_checks",
+        "non_fast_forward",
+        "deletion"
+      ],
+      "pull_request_params": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": true,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "dismissal_restriction": {
+          "enabled": false,
+          "allowed_actors": []
+        },
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": false,
+        "allowed_merge_methods": [
+          "squash"
+        ]
+      },
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "commitlint"
+          }
+        ]
+      },
+      "required_status_checks": [
+        "semantic-pull-request",
+        "commitlint"
+      ]
+    }
+  }
+}

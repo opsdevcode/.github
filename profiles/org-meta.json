@@ -9,6 +9,11 @@
   "force_push_allowed": false,
   "branch_deletion_allowed": false,
   "required_checks": "any",
+  "required_check_baseline_contexts": [
+    "validate",
+    "semantic-pull-request",
+    "commitlint"
+  ],
   "secret_scanning": true,
   "push_protection": true,
   "dependabot_alerts": true,

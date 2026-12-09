@@ -1,0 +1,391 @@
+{
+  "schema": "opsdevcode.governance.required-check-contexts/v1",
+  "organization": "opsdevcode",
+  "recorded_at": "2026-12-09",
+  "evidence": "docs/governance/ci-required-check-evidence.json",
+  "note": "First-class repo inventory. Profiles keep required_checks any|none for audit classification; contexts are authoritative on rulesets.",
+  "profile_baselines": {
+    "product": {
+      "baseline_contexts": [
+        "semantic-pull-request",
+        "commitlint"
+      ],
+      "conventional_commits_required": true
+    },
+    "infra": {
+      "baseline_contexts": [
+        "semantic-pull-request",
+        "commitlint"
+      ],
+      "infra_contexts": [
+        "check",
+        "promotion-gate"
+      ]
+    },
+    "org-meta": {
+      "baseline_contexts": [
+        "validate",
+        "semantic-pull-request",
+        "commitlint"
+      ]
+    },
+    "web": {
+      "baseline_contexts": [
+        "version",
+        "semantic-pull-request",
+        "commitlint"
+      ]
+    },
+    "docs": {
+      "baseline_contexts": [
+        "semantic-pull-request",
+        "commitlint"
+      ]
+    },
+    "generated": {
+      "baseline_contexts": []
+    }
+  },
+  "repos": {
+    "opsdevcode/.github": {
+      "profile": "org-meta",
+      "contexts": [
+        "validate",
+        "semantic-pull-request",
+        "commitlint"
+      ],
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "validate"
+          },
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "commitlint"
+          }
+        ]
+      }
+    },
+    "opsdevcode/repave": {
+      "profile": "product",
+      "contexts": [
+        "engine-unit",
+        "engine-portal",
+        "engine-slow",
+        "specmint-cross-process",
+        "Python quality and security",
+        "commitlint",
+        "semantic-pull-request",
+        "operator-test",
+        "operator-e2e",
+        "chart-validate",
+        "chart-smoke",
+        "chart-smoke-decomposed",
+        "chart-smoke-multi-replica",
+        "chart-smoke-backstage",
+        "CodeQL (python)",
+        "CodeQL (javascript-typescript)",
+        "CodeQL (go)",
+        "dependency review",
+        "backstage-audit",
+        "a11y"
+      ],
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "engine-unit"
+          },
+          {
+            "context": "engine-portal"
+          },
+          {
+            "context": "engine-slow"
+          },
+          {
+            "context": "specmint-cross-process"
+          },
+          {
+            "context": "Python quality and security"
+          },
+          {
+            "context": "commitlint"
+          },
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "operator-test"
+          },
+          {
+            "context": "operator-e2e"
+          },
+          {
+            "context": "chart-validate"
+          },
+          {
+            "context": "chart-smoke"
+          },
+          {
+            "context": "chart-smoke-decomposed"
+          },
+          {
+            "context": "chart-smoke-multi-replica"
+          },
+          {
+            "context": "chart-smoke-backstage"
+          },
+          {
+            "context": "CodeQL (python)"
+          },
+          {
+            "context": "CodeQL (javascript-typescript)"
+          },
+          {
+            "context": "CodeQL (go)"
+          },
+          {
+            "context": "dependency review"
+          },
+          {
+            "context": "backstage-audit"
+          },
+          {
+            "context": "a11y"
+          }
+        ]
+      }
+    },
+    "opsdevcode/overpass": {
+      "profile": "product",
+      "contexts": [
+        "test",
+        "semantic-pull-request",
+        "commitlint"
+      ],
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "test"
+          },
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "commitlint"
+          }
+        ]
+      }
+    },
+    "opsdevcode/toll": {
+      "profile": "product",
+      "contexts": [
+        "test",
+        "semantic-pull-request",
+        "commitlint"
+      ],
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "test"
+          },
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "commitlint"
+          }
+        ]
+      }
+    },
+    "opsdevcode/dispatch": {
+      "profile": "product",
+      "contexts": [
+        "test",
+        "semantic-pull-request",
+        "commitlint"
+      ],
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "test"
+          },
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "commitlint"
+          }
+        ]
+      }
+    },
+    "opsdevcode/relay": {
+      "profile": "product",
+      "contexts": [
+        "test",
+        "Code quality (Ruff + mypy)",
+        "Security (Bandit + pip-audit)",
+        "commitlint",
+        "semantic-pull-request"
+      ],
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "test"
+          },
+          {
+            "context": "Code quality (Ruff + mypy)"
+          },
+          {
+            "context": "Security (Bandit + pip-audit)"
+          },
+          {
+            "context": "commitlint"
+          },
+          {
+            "context": "semantic-pull-request"
+          }
+        ]
+      }
+    },
+    "opsdevcode/repave-aws-infra": {
+      "profile": "infra",
+      "contexts": [
+        "check",
+        "semantic-pull-request",
+        "commitlint",
+        "promotion-gate"
+      ],
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "check"
+          },
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "commitlint"
+          },
+          {
+            "context": "promotion-gate"
+          }
+        ]
+      }
+    },
+    "opsdevcode/opdevcode-website": {
+      "profile": "web",
+      "contexts": [
+        "version",
+        "semantic-pull-request",
+        "commitlint"
+      ],
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "version"
+          },
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "commitlint"
+          }
+        ]
+      }
+    },
+    "opsdevcode/convergence": {
+      "profile": "docs",
+      "contexts": [
+        "commitlint",
+        "semantic-pull-request"
+      ],
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "commitlint"
+          },
+          {
+            "context": "semantic-pull-request"
+          }
+        ]
+      }
+    },
+    "opsdevcode/specmint-language": {
+      "profile": "product",
+      "contexts": [
+        "semantic-pull-request",
+        "commitlint"
+      ],
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "commitlint"
+          }
+        ]
+      }
+    },
+    "opsdevcode/specmint-platform": {
+      "profile": "product",
+      "contexts": [
+        "semantic-pull-request",
+        "commitlint"
+      ],
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "commitlint"
+          }
+        ]
+      }
+    },
+    "opsdevcode/specmint": {
+      "profile": "product",
+      "contexts": [
+        "semantic-pull-request",
+        "commitlint"
+      ],
+      "required_status_check_parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "semantic-pull-request"
+          },
+          {
+            "context": "commitlint"
+          }
+        ]
+      }
+    }
+  }
+}

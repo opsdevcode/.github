@@ -82,6 +82,17 @@ Activate for contractual separation-of-duties.
 | Team | Enterprise | Contractual SoD or external audit requirement |
 | Any | Prior | Restore ruleset JSON from backup; founder sign-off |
 
+## CI required check inventory (Track 06)
+
+First-class repository required status check contexts, preserved ruleset
+parameters, and profile baselines:
+
+- [`ci-required-check-inventory.md`](./ci-required-check-inventory.md)
+- [`ci-required-check-evidence.json`](./ci-required-check-evidence.json)
+- [`../../profiles/required-check-contexts.v1.json`](../../profiles/required-check-contexts.v1.json)
+
+Offline validation: `python3 scripts/github_governance_audit.py --validate`.
+
 ## Repave family remediation (Track 04)
 
 Inventory and phased plan for `repave`, `repave-operator`, `repave-cli`, and

@@ -49,6 +49,103 @@ def load_repos() -> dict[str, Any]:
     return json.loads((ROOT / "profiles" / "repos.json").read_text(encoding="utf-8"))
 
 
+INVENTORY_SCHEMA = "opsdevcode.governance.required-check-contexts/v1"
+EVIDENCE_SCHEMA = "opsdevcode.governance.required-check-evidence/v1"
+
+
+def load_required_check_inventory() -> dict[str, Any]:
+    path = ROOT / "profiles" / "required-check-contexts.v1.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_required_check_evidence() -> dict[str, Any]:
+    path = ROOT / "docs" / "governance" / "ci-required-check-evidence.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _contexts_from_evidence_repo(entry: dict[str, Any]) -> list[str]:
+    return [str(c) for c in entry.get("required_status_checks") or []]
+
+
+def validate_required_check_inventory(
+    profiles: dict[str, Any],
+    mapping: dict[str, Any],
+    inventory: dict[str, Any],
+    evidence: dict[str, Any],
+) -> list[str]:
+    errors: list[str] = []
+    if inventory.get("schema") != INVENTORY_SCHEMA:
+        errors.append(f"inventory schema must be {INVENTORY_SCHEMA!r}")
+    if evidence.get("schema") != EVIDENCE_SCHEMA:
+        errors.append(f"evidence schema must be {EVIDENCE_SCHEMA!r}")
+
+    inv_repos = inventory.get("repos")
+    if not isinstance(inv_repos, dict):
+        return errors + ["inventory repos must be an object"]
+
+    baselines = inventory.get("profile_baselines") or {}
+    evidence_repos = evidence.get("repos") or {}
+    evidence_by_full: dict[str, dict[str, Any]] = {}
+    for _short, block in evidence_repos.items():
+        if isinstance(block, dict) and block.get("repo"):
+            evidence_by_full[str(block["repo"])] = block
+
+    for row in mapping.get("repos") or []:
+        full = str(row.get("repo") or "")
+        profile_name = str(row.get("profile") or "")
+        if profile_name == "generated":
+            continue
+        if profile_name not in profiles:
+            continue
+        inv = inv_repos.get(full)
+        if not isinstance(inv, dict):
+            errors.append(f"missing required-check inventory for {full}")
+            continue
+        if str(inv.get("profile")) != profile_name:
+            errors.append(
+                f"inventory profile mismatch for {full}: "
+                f"{inv.get('profile')!r} vs mapping {profile_name!r}"
+            )
+        profile = profiles[profile_name]
+        profile_baseline = profile.get("required_check_baseline_contexts")
+        inv_baseline = (baselines.get(profile_name) or {}).get("baseline_contexts")
+        if profile_baseline != inv_baseline:
+            errors.append(
+                f"baseline mismatch for profile {profile_name}: "
+                f"profile json vs inventory profile_baselines"
+            )
+        contexts = [str(c) for c in inv.get("contexts") or []]
+        ev = evidence_by_full.get(full)
+        if ev is None:
+            errors.append(f"evidence missing repo block for {full}")
+            continue
+        ev_contexts = _contexts_from_evidence_repo(ev)
+        if contexts != ev_contexts:
+            errors.append(
+                f"inventory contexts diverge from pinned evidence for {full}"
+            )
+        params = inv.get("required_status_check_parameters")
+        ev_params = ev.get("required_status_check_parameters")
+        if params != ev_params:
+            errors.append(
+                f"inventory required_status_check_parameters diverge from evidence for {full}"
+            )
+        if profile.get("required_checks") == "any":
+            baseline = list(profile_baseline or [])
+            missing = sorted(set(baseline) - set(contexts))
+            if missing:
+                errors.append(
+                    f"{full} missing baseline contexts {missing}"
+                )
+        elif profile.get("required_checks") == "none" and contexts:
+            errors.append(f"{full} has contexts but profile required_checks is none")
+
+    for full in inv_repos:
+        if not any(str(r.get("repo")) == full for r in mapping.get("repos") or []):
+            errors.append(f"inventory has unmapped repo {full!r}")
+    return errors
+
+
 def validate_mapping(profiles: dict[str, Any], mapping: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     seen: set[str] = set()
@@ -579,7 +676,14 @@ def main(argv: list[str]) -> int:
         try:
             profiles = load_profiles()
             mapping = load_repos()
+            inventory = load_required_check_inventory()
+            evidence = load_required_check_evidence()
             errors = validate_mapping(profiles, mapping)
+            errors.extend(
+                validate_required_check_inventory(
+                    profiles, mapping, inventory, evidence
+                )
+            )
         except (OSError, json.JSONDecodeError, AuditError) as exc:
             print(str(exc), file=sys.stderr)
             return 2
