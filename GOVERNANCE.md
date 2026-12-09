@@ -79,6 +79,12 @@ enterprise. The ruleset list is empty. Two-factor enforcement is off. No
 organization ruleset was created. Repository containment rulesets stay until
 an organization ruleset is applied and inheritance is verified.
 
+Desired organization ruleset shape, compatibility assessment, and read-only
+verification steps:
+[`docs/governance/org-ruleset-desired-state.v1.json`](docs/governance/org-ruleset-desired-state.v1.json).
+This repository documents and audits; it does not apply org rulesets without a
+separate authorized apply path.
+
 ## Eight pre-existing rulesets, read 2026-12-08
 
 | Repository | Structural result |
