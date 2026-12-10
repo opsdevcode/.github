@@ -1,0 +1,59 @@
+name: audit-github-governance-readonly
+
+# Read-only live audit via scripts/audit-github-governance.sh (GET-only gh api).
+# Does not invoke scripts/apply-github-governance.py or mutate rulesets.
+# Live inspection needs GOVERNANCE_AUDIT_TOKEN (repo secret): default GITHUB_TOKEN
+# cannot read sibling private repos or repos/.../security_and_analysis.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 12 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Run read-only GitHub governance audit
+        env:
+          GH_TOKEN: ${{ secrets.GOVERNANCE_AUDIT_TOKEN }}
+        run: |
+          set -euo pipefail
+          out_dir=audit-output
+          mkdir -p "$out_dir"
+          log="$out_dir/audit.log"
+          json="$out_dir/github-governance-audit.json"
+
+          if [ -z "${GH_TOKEN}" ]; then
+            {
+              echo "GOVERNANCE_AUDIT_TOKEN is not set."
+              echo "Live audit requires a credential that can GET org/private repos and security_and_analysis."
+              echo "Default workflow GITHUB_TOKEN (contents: read) is insufficient for sibling private repositories."
+            } | tee "$log"
+            ./scripts/audit-github-governance.sh --offline 2>&1 | tee -a "$log"
+            exit 0
+          fi
+
+          set +e
+          ./scripts/audit-github-governance.sh --json > "$json" 2> "$log"
+          audit_exit=$?
+          set -e
+          echo "audit_exit_code=${audit_exit}" >> "$log"
+          if [ ! -s "$json" ]; then
+            echo "No JSON produced; see log." >> "$log"
+          fi
+          exit 0
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # actions/upload-artifact@v6
+        with:
+          name: github-governance-audit-${{ github.run_id }}
+          path: audit-output/
+          retention-days: 90
+          if-no-files-found: error
