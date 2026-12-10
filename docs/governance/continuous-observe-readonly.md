@@ -35,11 +35,24 @@ Each run uploads artifact `governance-observe-<run_id>` containing:
 
 Document schedule demonstration runs here after the workflow is on `main`:
 
-| schedule_id | workflow run_id | recorded_at (UTC) |
-| --- | --- | --- |
-| `track07-daily-utc` | _(pending first cron at 06:23 UTC)_ | |
-| `track07-midweek-utc` | _(pending first cron Mon/Thu 18:47 UTC)_ | |
-| `manual-or-other` (dispatch smoke) | `48383356394` | 2026-12-09 (failed: private repave checkout; fixed in follow-up) |
+| schedule_id | workflow run_id | event | recorded_at (UTC) | conclusion |
+| --- | --- | --- | --- | --- |
+| `track07-daily-utc` | `48489637646` | `schedule` | 2026-12-10T06:43:16Z | success |
+| `track07-daily-utc` | `48621056759` | `schedule` | 2026-12-10T18:50:52Z | success |
+| `manual-or-other` | `48383992585` | `workflow_dispatch` | 2026-12-09T19:16:53Z | success |
+| `manual-or-other` (failed smoke) | `48383356394` | `workflow_dispatch` | 2026-12-09 | failure (private repave checkout; fixed in follow-up) |
+
+Scheduled runs are distinct from `workflow_dispatch`. Both successful schedule runs used the offline Mint path when `GOVERNANCE_AUDIT_TOKEN` is unset.
+
+## Credential options (read-only, least privilege)
+
+| Mechanism | Can read private `opsdevcode/repave` | Org/repo metadata for observe | Notes |
+| --- | --- | --- | --- |
+| Default `GITHUB_TOKEN` on `opsdevcode/.github` | No | This repo only | Sufficient for Mint compile + offline evidence. |
+| `GOVERNANCE_AUDIT_TOKEN` (repo secret, shared with `governance-audit`) | Yes, when PAT or fine-grained token scoped | Yes, within token scope | **Not** a production runtime credential; audit/observe only. |
+| Org-installed GitHub App | Yes, with `contents:read` on selected repos | Yes, with `metadata:read` | Preferred long-term; register installation on org + allowlist repave for observe checkout. Minimum: **Metadata: read**, **Contents: read** on governance/observe targets; no admin, no bypass, no workflow write. |
+
+Do not reuse Dispatch/Repave runtime deploy tokens. Do not paste secret values into docs or artifacts.
 
 Manual smoke after merge:
 

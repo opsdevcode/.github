@@ -1,0 +1,46 @@
+{
+  "schema": "opsdevcode.governance.internal-reference-revalidation/v1",
+  "evaluated_at": "2026-12-10T22:35:00Z",
+  "live_mutations_performed": false,
+  "organization": {
+    "name": "opsdevcode",
+    "org_ruleset_count": 0
+  },
+  "repositories": [
+    {
+      "name": "repave",
+      "full_name": "opsdevcode/repave",
+      "ruleset_count": 1,
+      "planned_remediation": "repave-family-remediation-plan.md phase-1-add-deletion-control"
+    },
+    {
+      "name": "repave-operator",
+      "full_name": "opsdevcode/repave-operator",
+      "ruleset_count": 1,
+      "planned_remediation": "repave-family-remediation-plan.md phase-1-add-deletion-control"
+    },
+    {
+      "name": "repave-cli",
+      "full_name": "opsdevcode/repave-cli",
+      "ruleset_count": 1,
+      "planned_remediation": "repave-family-remediation-plan.md phase-1-add-deletion-control"
+    },
+    {
+      "name": "repave-corpus",
+      "full_name": "opsdevcode/repave-corpus",
+      "ruleset_count": 1,
+      "planned_remediation": "repave-family-remediation-plan.md phase-1-add-deletion-control"
+    },
+    {
+      "name": "cloudopt",
+      "full_name": "opsdevcode/cloudopt",
+      "ruleset_count": 1,
+      "planned_remediation": "preserve stronger controls; update_ruleset only after preservation dry-run"
+    }
+  ],
+  "org_inheritance": {
+    "verified": false,
+    "evidence": "docs/governance/org-ruleset-desired-state.v1.json",
+    "note": "Do not remove repository rulesets before org inheritance is independently verified."
+  }
+}
